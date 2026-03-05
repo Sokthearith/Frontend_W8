@@ -1,26 +1,31 @@
-import { useState } from "react";
-
+import React from "react";
 function App() {
-  const [isRaining, setIsRaining] = useState(false);
-
-  function handleSunnyClick() {
-    setIsRaining(false);
+  /* You will need to use a boolean state to manage the weather */
+  const [isSunny, setIsSunny] = React.useState(false);
+  function onSunClick() {
+    setIsSunny(true);
   }
 
-  function handleRainClick() {
-    setIsRaining(true);
+  function onRainClick() {
+    // Complete this code when we click on Sunny Time
+        setIsSunny(false);
   }
 
-  const mainClassName = isRaining ? "rainy" : "sunny";
-  const title = isRaining ? "rain time" : "sun time";
+  function getTitle() {
+    // This function manage the H1 text, depending on the weather
+    return isSunny ? "It's Sunny Time!" : "It's Rain Time!";
+  }
+
+  function getBackgroundColor() {
+    // This function manage the main class value, depending on the weather
+    return isSunny ? "sunny" : "rainy";
+  }
 
   return (
-    <main className={mainClassName}>
-      <h1>{title}</h1>
-      <div>
-        <button onClick={handleSunnyClick}>Sunny time</button>
-        <button onClick={handleRainClick}>Rain time</button>
-      </div>
+    <main className={getBackgroundColor()}>
+      <h1>{getTitle()}</h1>
+      <button onClick={onSunClick}>Sunny Time</button>
+      <button onClick={onRainClick}>Rain Time</button>
     </main>
   );
 }
